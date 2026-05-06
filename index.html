@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baldyr Beauty - Эко-Люкс Косметика на Основе Водорослей</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="viterra-header">
+        <div class="header-inner">
+            <div class="logo">Baldyr Beauty</div>
+            <div class="search-bar">
+                <input type="text" id="search-input" placeholder="Искать крем, сыворотку...">
+                <button id="search-btn">🔍</button>
+            </div>
+            <nav>
+                <a href="#products">Каталог</a>
+                <a href="#about">О бренде</a>
+                <a href="#contact-form">Контакты</a>
+                <button id="cart-btn" class="cart-button">
+                    <span class="icon">🛒</span> Корзина (<span id="cart-count">0</span>)
+                </button>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero" class="parallax-bg">
+        <div class="hero-content">
+            <h1>Балдырдың күші. Сіздің мінсіз теріңіз.</h1>
+            <p>Табиғи, этикалық және тиімді косметика, теңіз сыйлығынан жасалған.</p>
+            <a href="#products" class="cta-button">Смотреть каталог</a>
+        </div>
+    </section>
+
+    <main class="container">
+        <div id="filter-sidebar">
+            <h3>Фильтры</h3>
+            <div class="filter-group">
+                <h4>Тип продукта:</h4>
+                <label><input type="checkbox" class="product-filter" data-type="Крем"> Крем</label>
+                <label><input type="checkbox" class="product-filter" data-type="Сыворотка"> Сыворотка</label>
+                <label><input type="checkbox" class="product-filter" data-type="Тонер"> Тонер</label>
+                <label><input type="checkbox" class="product-filter" data-type="Маска"> Маска/Патч</label>
+            </div>
+            <div class="filter-group">
+                <h4>Основной компонент:</h4>
+                <label><input type="checkbox" class="product-filter" data-ingredient="Ламинария"> Ламинария</label>
+                <label><input type="checkbox" class="product-filter" data-ingredient="Спирулина"> Спирулина</label>
+                <label><input type="checkbox" class="product-filter" data-ingredient="Хлорелла"> Хлорелла</label>
+            </div>
+        </div>
+
+        <section id="products">
+            <h2>✨ Наша Эко-Коллекция</h2>
+            <div class="product-list">
+                </div>
+        </section>
+    </main>
+
+    <section id="about" style="background-color: #f8fafb; padding: 60px 20px; margin: 40px 0;">
+        <div style="max-width: 1000px; margin: 0 auto; text-align: center;">
+            <h2>🌊 О Baldyr Beauty</h2>
+            <p style="font-size: 1.1em; color: #555; margin-bottom: 30px; line-height: 1.8;">
+                Baldyr Beauty — это казахстанский бренд натуральной косметики, созданный для заботы о вашей коже с помощью даров природы. 
+                Мы используем экстракты морских водорослей, богатые минералами и витаминами, чтобы дать вашей коже лучшее из того, что предлагает океан.
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 25px;">
+                <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                    <h3 style="color: #1B7A7A; margin-bottom: 12px;">🌿 100% Натуральные</h3>
+                    <p style="color: #666;">Только органические компоненты без синтетических добавок</p>
+                </div>
+                <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                    <h3 style="color: #1B7A7A; margin-bottom: 12px;">♻️ Экологично</h3>
+                    <p style="color: #666;">Упаковка из перерабатываемых материалов, без пластика</p>
+                </div>
+                <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 8px rgba(0,0,0,0.08);">
+                    <h3 style="color: #1B7A7A; margin-bottom: 12px;">✨ Эффективные</h3>
+                    <p style="color: #666;">Протестировано дерматологами, видимый результат за неделю</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact-form">
+        <h2>✉️ Свяжитесь с нами</h2>
+        <p>Наши эксперты по уходу за кожей всегда готовы помочь вам найти идеальный продукт</p>
+        <form id="feedback-form">
+            <input type="text" id="contact-name" placeholder="Ваше имя" required>
+            <input type="email" id="contact-email" placeholder="Ваш email" required>
+            <textarea id="contact-message" placeholder="Расскажите нам о ваших вопросах или пожеланиях..." required></textarea>
+            <button type="submit" class="cta-button">Отправить сообщение</button>
+        </form>
+    </section>
+    
+    <div id="product-modal" class="modal">
+        <div class="modal-content large-modal">
+            <span class="close-button" data-modal="product">&times;</span>
+            <div id="product-detail-content">
+                </div>
+        </div>
+    </div>
+
+    <div id="cart-modal" class="modal">
+        <div class="modal-content">
+            <span class="close-button" data-modal="cart">&times;</span>
+            <h3>🛒 Ваша Корзина</h3>
+            <div id="modal-cart-items"></div>
+            <div class="cart-summary">
+                <p>Итого: <span id="modal-cart-total">0 ₸</span></p>
+                <button id="modal-checkout-button" class="cta-button">Оформить заказ</button>
+            </div>
+        </div>
+    </div>
+    
+    <div id="notification-bar" class="notification-bar"></div>
+
+    <button id="scroll-to-top" title="Наверх">⬆️</button>
+
+    <footer>
+        <div style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; padding: 40px 20px 20px; text-align: center;">
+            <div>
+                <h4 style="margin-bottom: 15px;">📍 Контакты</h4>
+                <p>Email: info@baldyrbeauty.kz</p>
+                <p>Телефон: +7 (775) 123-45-67</p>
+                <p>Казахстан, Алматы</p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 15px;">🌐 Мы в сетях</h4>
+                <p><a href="#" style="color: white; text-decoration: none; margin-right: 15px;">Instagram</a></p>
+                <p><a href="#" style="color: white; text-decoration: none; margin-right: 15px;">Facebook</a></p>
+                <p><a href="#" style="color: white; text-decoration: none;">TikTok</a></p>
+            </div>
+            <div>
+                <h4 style="margin-bottom: 15px;">ℹ️ Информация</h4>
+                <p><a href="#" style="color: white; text-decoration: none;">Доставка и оплата</a></p>
+                <p><a href="#" style="color: white; text-decoration: none;">О компании</a></p>
+                <p><a href="#" style="color: white; text-decoration: none;">Политика конфиденциальности</a></p>
+            </div>
+        </div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.2); padding: 20px; text-align: center;">
+            <p>&copy; 2025 Baldyr Beauty. Натуральная эко-косметика из Казахстана. ♻️ Забота о природе.</p>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
